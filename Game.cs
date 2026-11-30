@@ -54,7 +54,7 @@ class Game {
         case "gå":
         Console.Clear();
           if (parameters.Length!=1) {
-            Console.WriteLine("Jeg ved ikke hvor det ligger for søren 🤔");
+            Console.WriteLine("Jeg ved ikke hvor det ligger for søren 🤔\nPrøv at skrive 'hjælp'");
             continue;
           }
           context.Transition(parameters[0]);

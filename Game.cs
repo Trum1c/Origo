@@ -63,7 +63,7 @@ class Game {
           Console.Clear();
           Document? document = context.Take();
           if(document != null){
-              Console.WriteLine("Du tog "+document.GetName());   
+              Console.WriteLine("Du tog "+document.GetName()+", skriv 'mappe' for at se din mappe");   
           } else {
               Console.WriteLine("Der findes ikke en dokument der kan tages."); 
           }

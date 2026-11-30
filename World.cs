@@ -35,9 +35,9 @@ class World {
                  |  SLIPPER OP: VIND, SOL |
                  |________________________|
                            |  |
-                  ______   |  |                 __o
-              ___/  ||  \__|  |               _ \<_
-             |_O________O__|  |              (_)/(_)
+                  ______   |  | 
+              ___/  ||  \__|  | 
+             |_O________O__|  | 
             ==========================================");
       Space residentialArea = new Space("Boligkvarter",
           "To naboer står og snakker over hækken.\n" +
@@ -121,8 +121,8 @@ class World {
     // Decisions and options
 
     //  1. Sæt kulkraftværket i stand. 2. Luk kulkraftværket.
-    Option repairCoalPlant = new Option("Sæt kulkraftværket i stand", 15, -10, 20);
-    Option shutdownCoalPlant = new Option("Luk kulkraftværket", -15, 10, -20);
+    Option repairCoalPlant = new Option("Sæt kulkraftværket i stand", -15, -10, 20);
+    Option shutdownCoalPlant = new Option("Luk kulkraftværket", 0, 10, -20);
 
     Decision coalPlantDecision = new Decision("Det gamle kulkraftværk er slidt, men byen har brug for strøm. Hvad skal borgmesteren gøre?"); 
     coalPlantDecision.AddOption(repairCoalPlant);

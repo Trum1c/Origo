@@ -10,6 +10,7 @@ class Game {
   static Context  context  = new Context(world.GetEntry(), city, world);  
   
   static void Main (string[] args) {
+    Console.Clear();
     Console.WriteLine("Velkommen til borgmesterens by!");
     
     context.GetCurrent().Welcome();
@@ -97,7 +98,7 @@ class Game {
           break;
       }
     }
-    Console.WriteLine("Øv bøv, game over 😥");
+    Console.WriteLine("Game over");
   }
   
   private static string[] GetParameters (string[] input) {

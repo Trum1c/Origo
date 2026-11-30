@@ -79,11 +79,24 @@ class Context {
             ===================================");
       }
 
+      // check for cycle path
+      if(city.HasChosen("Byg en cykelsti i torvet") && current.GetName() == "Torv"){
+      current.SetArt(@"
+              ________________________
+             |  VEDVARENDE ENERGI ER  |
+             |  ENERGI, DER IKKE      |
+             |  SLIPPER OP: VIND, SOL |
+             |________________________|
+                       |  |
+              ______   |  |                 __o
+          ___/  ||  \__|  |               _ \<_
+         |_O________O__|  |              (_)/(_)
+        ==========================================");
+      }
       // check for game ends conditions
       if (city.GetEconomy() <= 0) {
         Console.WriteLine("Din by har ingen penge tilbage!");
         Console.WriteLine(city.GetSummary());
-        Console.WriteLine(city.GetStatus());
         done = true;
       } else if (world.AllDecisionsMade()) {
         Console.WriteLine("Du har truffet alle beslutninger!");
@@ -92,7 +105,6 @@ class Context {
           city.ApplyOption(futureSquareMall);
         }
         Console.WriteLine(city.GetSummary());
-        Console.WriteLine(city.GetStatus());
         done = true;
       }
       

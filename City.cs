@@ -33,6 +33,23 @@ public class City {
 
             choiceNumber++;
         }
+        summary += GetStatus()+"\n";
+        
+        if(this.economy < 25){
+            summary += "- dårlig økonomi\n";
+        } else {
+            summary += "- god økonomi\n";
+        }
+        if(this.satisfaction < 25){
+            summary += "- dårlig tilfrfredshed\n";
+        } else {
+            summary += "- god tilfrfredshed\n";
+        }
+        if(this.co2 < 25){
+            summary += "- dårlig CO2\n";
+        } else {
+            summary += "- god CO2\n";
+        }
         return summary;
 
     

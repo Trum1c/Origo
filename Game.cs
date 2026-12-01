@@ -10,10 +10,10 @@ class Game {
   static Context  context  = new Context(world.GetEntry(), city, world);  
   
   static void Main (string[] args) {
-    Console.Clear();
-    Console.WriteLine("Velkommen til borgmesterens by!");
-    
-    context.GetCurrent().Welcome();
+      Console.WriteLine("+----------------------------------+");
+      Console.WriteLine("| \x1b[1mVelkommen til borgmesterens by!\x1b[0m  |");
+      Console.WriteLine("+----------------------------------+\n");    
+      context.GetCurrent().Welcome();
     
     while (context.IsDone()==false) {
       Console.Write("> ");
@@ -55,7 +55,7 @@ class Game {
         case "gå":
         Console.Clear();
           if (parameters.Length!=1) {
-            Console.WriteLine("Jeg ved ikke hvor det ligger for søren 🤔\nPrøv at skrive 'hjælp'");
+            Console.WriteLine("Jeg ved ikke hvor det ligger for søren 🤔");
             continue;
           }
           context.Transition(parameters[0]);
@@ -64,9 +64,16 @@ class Game {
           Console.Clear();
           Document? document = context.Take();
           if(document != null){
-              Console.WriteLine("Du tog "+document.GetName()+", skriv 'mappe' for at se din mappe");   
+              Console.WriteLine("Du tog "+document.GetName()+"");
+              Console.Write("\nskriv '");
+              Console.ForegroundColor = ConsoleColor.Yellow;
+              Console.Write("mappe");
+              Console.ResetColor();
+              Console.WriteLine("' for at se din mappe");
           } else {
-              Console.WriteLine("Der findes ikke en dokument der kan tages."); 
+              Console.ForegroundColor = ConsoleColor.DarkRed;
+              Console.WriteLine("Der findes ikke en dokument der kan tages.");
+              Console.ResetColor();
           }
           break;
           case"mappe":
@@ -81,16 +88,16 @@ class Game {
           break;
         case "hjælp":
         Console.Clear();
-          Console.WriteLine(" - stop     Stop spillet.");
-          Console.WriteLine(" - udgang   Stop spillet.");
-          Console.WriteLine(" - farvel   Stop spillet.");
-          Console.WriteLine(" - gå       Gå til et område.");
-          Console.WriteLine(" - hjælp    Viser disse beskeder.");
-          Console.WriteLine(" - status   Viser byens status.");
-          Console.WriteLine(" - vælg     Vælg en mulighed, fx: vælg 1.");
-          Console.WriteLine(" - tag      Læg dokumentet i din mappe.");
-          Console.WriteLine(" - mappe    Læs dokumenter der findes i din mappe.");
-          Console.WriteLine(" - kig      Kig rundt og se hvor du er.");
+        Console.WriteLine(" - \x1b[93mstop\x1b[0m     Stop spillet.");
+        Console.WriteLine(" - \x1b[93mudgang\x1b[0m   Stop spillet.");
+        Console.WriteLine(" - \x1b[93mfarvel\x1b[0m   Stop spillet.");
+        Console.WriteLine(" - \x1b[93mgå\x1b[0m       Gå til et område.");
+        Console.WriteLine(" - \x1b[93mhjælp\x1b[0m    Viser disse beskeder.");
+        Console.WriteLine(" - \x1b[93mstatus\x1b[0m   Viser byens status.");
+        Console.WriteLine(" - \x1b[93mvælg\x1b[0m     Vælg en mulighed, fx: vælg 1.");
+        Console.WriteLine(" - \x1b[93mtag\x1b[0m      Læg dokumentet i din mappe.");
+        Console.WriteLine(" - \x1b[93mmappe\x1b[0m    Læs dokumenter der findes i din mappe.");
+        Console.WriteLine(" - \x1b[93mkig\x1b[0m      Kig rundt og se hvor du er.");
           break;
         default:
         Console.Clear();
@@ -98,7 +105,7 @@ class Game {
           break;
       }
     }
-    Console.WriteLine("Game over");
+    Console.WriteLine("Øv bøv, game over 😥");
   }
   
   private static string[] GetParameters (string[] input) {

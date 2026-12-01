@@ -9,10 +9,10 @@ class World {
     
   public World () {
       Space cityHall = new Space("Rådhus",
-          "Din sekretær møder dig i døren. \"Velkommen, borgmester! Byen vokser, og vi skal bruge mere strøm.\n" +
+          "Din sekretær møder dig i døren. \x1b[3m\"Velkommen, borgmester! Byen vokser, og vi skal bruge mere strøm.\n" +
           "Du skal træffe beslutninger rundt i byen. Hold øje med tre ting: økonomi, tilfredshed og CO2.\n" +
           "CO2 er en gas, der kommer ud, når man brænder kul. Den gør Jorden varmere.\n" +
-          "Skriv hjælp, hvis du er i tvivl.\"", @"
+          "Skriv \x1b[93mhjælp\x1b[39m, hvis du er i tvivl.\"\x1b[0m", @"
                                |>>>
                                |
                               / \
@@ -28,7 +28,7 @@ class World {
       Space square = new Space("Torv",
           "Torvet ligger midt i byen. Herfra kan du gå til alle byens steder.\n" +
           "Der er mange biler, og det dytter og larmer.\n" +
-          "På en tavle står der: \"Vedvarende energi er energi, der ikke slipper op, fx vind og sol.\"", @"
+          "På en tavle står der: \x1b[3m\"Vedvarende energi er energi, der ikke slipper op, fx vind og sol.\"\x1b[0m", @"
                   ________________________
                  |  VEDVARENDE ENERGI ER  |
                  |  ENERGI, DER IKKE      |

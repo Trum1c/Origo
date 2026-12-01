@@ -36,13 +36,23 @@ class Space : Node {
   }
   
   public void Welcome () {
-    Console.WriteLine("Du er nu ved "+name);
+    Console.Write("Du er nu ved ");
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.Write(name);
+    Console.ResetColor();
     Console.WriteLine(art);
 
     if(GetDocument() != null){
-        Console.WriteLine("Der findes en dokument i denne lokation (psst skriv 'tag')");
+        Console.Write("Der findes en dokument i denne lokation (psst skriv '");
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.Write("tag");
+        Console.ResetColor();
+        Console.WriteLine("')\n");
     } else {
+        Console.ForegroundColor = ConsoleColor.DarkRed;
         Console.WriteLine("Der findes ingen dokumenter her....");
+        Console.ResetColor();
+        Console.WriteLine();
     }
 
     Console.WriteLine(description);
@@ -62,7 +72,10 @@ public void PrintLocation(){
       HashSet<string> exits = edges.Keys.ToHashSet();
     Console.WriteLine("\nTilgængelige områder:");
     foreach (String exit in exits) {
-      Console.WriteLine(" - "+exit);
+      Console.Write(" - ");
+      Console.ForegroundColor = ConsoleColor.Green;
+      Console.WriteLine(exit);
+      Console.ResetColor();
     }
   }
   

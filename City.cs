@@ -18,7 +18,7 @@ public class City {
         choices.Add(option);
     } 
     public string GetStatus (){
-        return "--------------\nØkonomi: "+economy+ "\nTilfredshed: " +satisfaction+ "\nCO2: " +co2+ "\n--------------";
+        return "--------------\n\x1b[36mØkonomi\x1b[0m: "+economy+"\n\x1b[36mTilfredshed\x1b[0m: "+satisfaction+"\n\x1b[36mCO2\x1b[0m: "+co2+"\n--------------";
     }
 
     public string GetSummary(){

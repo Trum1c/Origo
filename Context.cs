@@ -24,7 +24,7 @@ class Context {
       try{
           next = current.FollowEdge(direction);
       } catch (KeyNotFoundException) {
-          Console.WriteLine("Du er forvirret og går rundt i en cirkel hvor du leder for '"+direction+"'. Til sidst giver du op 😩. \nPrøv at skrive hjælp");
+          Console.WriteLine("Du er forvirret og går rundt i en cirkel hvor du leder for '"+direction+"'. Til sidst giver du op 😩. \nPrøv at skrive \x1b[93m'hjælp'\x1b[0m");
           return;
       }
       current.Goodbye();

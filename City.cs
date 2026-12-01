@@ -18,22 +18,20 @@ public class City {
         choices.Add(option);
     } 
     public string GetStatus (){
-        return "\nØkonomi: "+economy+ "\nTilfredshed: " +satisfaction+ "\nCO2: " +co2+ "\n";
+        return "--------------\nØkonomi: "+economy+ "\nTilfredshed: " +satisfaction+ "\nCO2: " +co2+ "\n--------------";
     }
 
     public string GetSummary(){
         string summary = "\nDine Valg:\n";
-        int choiceNumber = 1;
 
         foreach(Option option in choices){
-            summary += "\n"+choiceNumber+". "+option.GetName()+"\n";
-            summary += "Økonomi: "+option.GetEconomyChange()+"\n";
-            summary += "Tilfredshed: "+option.GetSatisfactionChange() +"\n";
-            summary += "CO2: "+option.GetCo2Change()+"\n";
-
-            choiceNumber++;
+            summary += "\n"+option.GetName()+"\n";
+            summary += "Økonomi: "+option.GetEconomyChange();
+            summary += " | Tilfredshed: "+option.GetSatisfactionChange();
+            summary += " | CO2: "+option.GetCo2Change()+"\n";
         }
-        summary += GetStatus()+"\n";
+        
+        summary += "\n"+GetStatus()+"\n";
         
         if(this.economy < 25){
             summary += "- dårlig økonomi\n";
@@ -41,9 +39,9 @@ public class City {
             summary += "- god økonomi\n";
         }
         if(this.satisfaction < 25){
-            summary += "- dårlig tilfrfredshed\n";
+            summary += "- dårlig tilfredshed\n";
         } else {
-            summary += "- god tilfrfredshed\n";
+            summary += "- god tilfredshed\n";
         }
         if(this.co2 < 25){
             summary += "- dårlig CO2\n";

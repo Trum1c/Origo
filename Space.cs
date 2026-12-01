@@ -60,7 +60,7 @@ class Space : Node {
   }
 public void PrintLocation(){
       HashSet<string> exits = edges.Keys.ToHashSet();
-    Console.WriteLine("Tilgængelige områder:");
+    Console.WriteLine("\nTilgængelige områder:");
     foreach (String exit in exits) {
       Console.WriteLine(" - "+exit);
     }

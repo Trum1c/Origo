@@ -101,7 +101,7 @@ class Context {
       } else if (world.AllDecisionsMade()) {
         Console.WriteLine("Du har truffet alle beslutninger!");
         if (city.HasChosen("Byg et storcenter i byen.")) {
-          Option futureSquareMall = new Option("Storcentret giver overskud, ift. parameterne.", 30, 10, 5);
+          Option futureSquareMall = new Option("Nu hvor storcentret er bygget færdigt, har det givet dig:", 30, 10, 5);
           city.ApplyOption(futureSquareMall);
         }
         Console.WriteLine(city.GetSummary());

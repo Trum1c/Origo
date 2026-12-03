@@ -4,7 +4,7 @@ class Inventory {
     public void AddDocument(Document document){
         this.documents.Add(document);
     }
-    
+
     // remove if not used.
     public void RemoveDocument(Document document){
         this.documents.Remove(document);
@@ -28,7 +28,7 @@ class Inventory {
                 inventory += "\n"+document.GetContent()+"\n";
             }
         } else{
-            inventory += "tom mappe";
+            inventory += "\x1b[31mTom mappe\x1b[0m";
         }
         return inventory;
     }

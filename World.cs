@@ -1,15 +1,15 @@
 /* World class for modeling the entire in-game world
-ACTUALLY CREATING THE LOCATIONS AND EXITS BASED OFF 
+ACTUALLY CREATING THE LOCATIONS AND EXITS BASED OFF
 THE BLUEPRINT THAT COMES FROM NODE.CS
 */
 
 class World {
   Space cityHall;
   private List<Decision> decisions = new List<Decision>();
-    
+
   public World () {
       Space cityHall = new Space("Rådhus",
-          "Din sekretær møder dig i døren. \x1b[3m\"Velkommen, borgmester! Byen vokser, og vi skal bruge mere strøm.\n" +
+          "Din sekretær, Lucia, møder dig i døren. \x1b[3m\"Velkommen, borgmester! Byen vokser, og vi skal bruge mere strøm.\n" +
           "Du skal træffe beslutninger rundt i byen. Hold øje med tre ting: økonomi, tilfredshed og CO2.\n" +
           "CO2 er en gas, der kommer ud, når man brænder kul. Den gør Jorden varmere.\n" +
           "Skriv \x1b[93mhjælp\x1b[39m, hvis du er i tvivl.\"\x1b[0m", @"
@@ -35,14 +35,14 @@ class World {
                  |  SLIPPER OP: VIND, SOL |
                  |________________________|
                            |  |
-                  ______   |  | 
-              ___/  ||  \__|  | 
-             |_O________O__|  | 
+                  ______   |  |
+              ___/  ||  \__|  |
+             |_O________O__|  |
             ==========================================");
       Space residentialArea = new Space("Boligkvarter",
           "To naboer står og snakker over hækken.\n" +
-          "Den ene siger: \"Røgen fra kraftværket gør, at mine børn hoster. Kan vi ikke få ren luft?\"\n" +
-          "Den anden ryster på hovedet: \"Bare strømmen ikke bliver dyrere. Vi har ikke råd til mere.\"", @"
+          "Den ene siger: \x1b[3m\"Røgen fra kraftværket gør, at mine børn hoster. Kan vi ikke få ren luft?\"\x1b[0m\n" +
+          "Den anden ryster på hovedet: \x1b[3m\"Bare strømmen ikke bliver dyrere. Vi har ikke råd til mere.\"\x1b[0m", @"
                   /\              /\              /\
                  /  \            /  \            /  \
                 /____\          /____\          /____\
@@ -66,8 +66,8 @@ class World {
             ===================================");
       Space port = new Space("Havn",
           "Måger skriger over havnen, og det blæser altid herude.\n" +
-          "En mand fra et vindmøllefirma viser dig en tegning: \"Vindmøller laver strøm af vinden.\n" +
-          "De udleder ikke CO2, men de koster mange penge at bygge.\"",@"
+          "En mand fra et vindmøllefirma viser dig en tegning: \x1b[3m\"Vindmøller laver strøm af vinden.\n" +
+          "De udleder ikke CO2, men de koster mange penge at bygge.\"\x1b[0m",@"
                  _____      ____       ______     ___
                 |  _  |    | [] |     | [][] |   |   |___
             ____|_| |_|____|____|_____|______|___|___|___|____
@@ -98,24 +98,24 @@ class World {
                /_/_/_/_/_/  /_/_/_/_/_/  /_/_/_/_/_/
                    ||           ||           ||
             ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,");
-    
+
     // WE "HARDCODE" IT NOW, BUT HAVENT LEARNT HOW TO OPTIMIZE IT.
     // WE WILL INCLUDE IT IN OUR RAPPORT AND EVENTUALLY CHANGE IT
     // WHEN WE LEARN HOW TO. NICE TO HAVE
-    
+
     square.AddEdge("boligkvarter", residentialArea);
     square.AddEdge("rådhus", cityHall);
     square.AddEdge("havn", port);
     square.AddEdge("solcelleanlæg", solarSystem);
-    square.AddEdge("kraftværk", coalPlant);    
-    
+    square.AddEdge("kraftværk", coalPlant);
+
     // Alle forgreninger til square som er centrum
     cityHall.AddEdge("torv", square);
     residentialArea.AddEdge("torv", square);
     coalPlant.AddEdge("torv", square);
     solarSystem.AddEdge("torv", square);
     port.AddEdge("torv", square);
-    
+
     this.cityHall = cityHall;
 
     // Decisions and options
@@ -124,14 +124,14 @@ class World {
     Option repairCoalPlant = new Option("Sæt kulkraftværket i stand", -15, -10, 20);
     Option shutdownCoalPlant = new Option("Luk kulkraftværket", 0, 10, -20);
 
-    Decision coalPlantDecision = new Decision("Det gamle kulkraftværk er slidt, men byen har brug for strøm. Hvad skal borgmesteren gøre?"); 
+    Decision coalPlantDecision = new Decision("Det gamle kulkraftværk er slidt, men byen har brug for strøm. Hvad skal borgmesteren gøre?");
     coalPlantDecision.AddOption(repairCoalPlant);
     coalPlantDecision.AddOption(shutdownCoalPlant);
     coalPlant.SetDecision(coalPlantDecision);
     decisions.Add(coalPlantDecision);
 
     // Havn: 1. Byg en stor vindmøllepark. 2. Byg en lille vindmøllepark.
-    Option bigWindFarm   = new Option("Byg en stor vindmøllepark", -20, 0, -20);    
+    Option bigWindFarm   = new Option("Byg en stor vindmøllepark", -20, 0, -20);
     Option smallWindFarm = new Option("Byg en lille vindmøllepark", -5, 0, -5);
 
     Decision portDecision = new Decision("Et firma vil bygge havvindmøller ud for kysten. Hvor stor skal vindmølleparken være?");
@@ -139,7 +139,7 @@ class World {
     portDecision.AddOption(smallWindFarm);
     port.SetDecision(portDecision);
     decisions.Add(portDecision);
-    
+
     // Solcelleanlæg: 1. Byg solceller på markerne. 2. Byg solceller på husenes tage
     Option solarSystemField = new Option("Byg et solcelleanlæg på markerne i landet", -5, -5, -10);
     Option solarSystemHouses = new Option("Byg solcelleanlæg på husene", -15, 0, -10);
@@ -155,13 +155,13 @@ class World {
     Option squareMall = new Option("Byg et storcenter i byen.", -15, 0, 5);
 
 
-    Decision squareDecision = new Decision("Nogle borgere vil kunne cycle noget mere rundt og andre vil have et storcenter. Hvad skal borgmesteren gøre?");
+    Decision squareDecision = new Decision("Nogle borgere vil kunne cykle noget mere rundt og andre vil have et storcenter. Hvad skal borgmesteren gøre?");
     squareDecision.AddOption(SquareBikeLane);
     squareDecision.AddOption(squareMall);
-    square.SetDecision(squareDecision); 
+    square.SetDecision(squareDecision);
     decisions.Add(squareDecision);
 
-    
+
     // Solcelleanlæg
     Document solarDocument = new Document("\x1b[1mDokument:\x1b[0m \"Solcelleanlæg\"", "Solceller laver strøm, når de bliver udsat for sollys.\n" +
         "De udleder ikke CO2, når de laver strøm.\n" +
@@ -175,7 +175,7 @@ class World {
     // Torv
     Document squareDocument = new Document("\x1b[1mDokument:\x1b[0m \"Torv\"", "Torvet er byens centrum. Herfra kan man gå til alle byens steder.\n" +
         "Der er mange biler, og det dytter og larmer.\n" +
-        "På en tavle står der: \"Vedvarende energi er energi, der ikke slipper op, fx vind og sol.\"\n");
+        "På en tavle står der: \x1b[3m\"Vedvarende energi er energi, der ikke slipper op, fx vind og sol.\"\x1b[0m\n");
     square.SetDocument(squareDocument);
     // Rådhus
     Document residentialDocument = new Document("\x1b[1mDokument:\x1b[0m \"Elregningen\"", "Alle familier i byen betaler for den strøm, de bruger.\n" +
@@ -189,11 +189,11 @@ class World {
     port.SetDocument(portDocument);
   }
 
-    
+
   public Space GetEntry () {
     return cityHall;
   }
-  
+
   public bool AllDecisionsMade (){
       foreach(Decision decision in decisions){
           if (decision.IsMade()==false){
@@ -203,4 +203,3 @@ class World {
       return true;
   }
 }
-

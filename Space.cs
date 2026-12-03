@@ -8,7 +8,7 @@ class Space : Node {
     private string description;
     private Document? document;
     private string art;
-    
+
     public Space (String name, String description, string art) : base(name)
     {
       this.description = description;
@@ -34,7 +34,7 @@ class Space : Node {
   public void SetArt(string art){
       this.art = art;
   }
-  
+
   public void Welcome () {
     Console.Write("Du er nu ved ");
     Console.ForegroundColor = ConsoleColor.Green;
@@ -43,7 +43,7 @@ class Space : Node {
     Console.WriteLine(art);
 
     if(GetDocument() != null){
-        Console.Write("Der findes en dokument i denne lokation (psst skriv '");
+        Console.Write("Der findes et dokument i denne lokation (psst skriv '");
         Console.ForegroundColor = ConsoleColor.Yellow;
         Console.Write("tag");
         Console.ResetColor();
@@ -56,21 +56,23 @@ class Space : Node {
     }
 
     Console.WriteLine(description);
-    
+
     if(decision != null){
         if(decision.IsMade()){
-            Console.WriteLine("Beslutningen her er allerede truffet.");
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+                Console.WriteLine("\nBeslutningen her er allerede truffet.");
+                Console.ResetColor();
         } else{
             Console.WriteLine(decision.Describe());
         }
     }
-    
- PrintLocation();   
+
+ PrintLocation();
 
   }
 public void PrintLocation(){
       HashSet<string> exits = edges.Keys.ToHashSet();
-    Console.WriteLine("\nTilgængelige områder:");
+      Console.WriteLine("\n\x1b[1mTilgængelige områder:\x1b[0m");
     foreach (String exit in exits) {
       Console.Write(" - ");
       Console.ForegroundColor = ConsoleColor.Green;
@@ -78,10 +80,10 @@ public void PrintLocation(){
       Console.ResetColor();
     }
   }
-  
+
   public void Goodbye () {
   }
-  
+
   public override Space FollowEdge (string direction) {
     return (Space) (base.FollowEdge(direction));
   }

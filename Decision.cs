@@ -34,26 +34,26 @@ class Decision{
         return this.question+"\n"+allOptions;
     }
 
-    private string ColourChange(int change, bool positiveIsGood){
+    public static string ColourChange(int change, bool positiveIsGood){
         if (change == 0){
             return "0";
         }
-    
+
         if (change > 0 && positiveIsGood){
             return "\x1b[92m+"+change+"\x1b[0m";
         }
-    
+
         if (change < 0 && !positiveIsGood){
             return "\x1b[92m"+change+"\x1b[0m";
         }
-        
+
         if (change > 0 && !positiveIsGood){
             return "\x1b[31m+"+change+"\x1b[0m";
         }
-        
+
         return "\x1b[31m"+change+"\x1b[0m";
     }
-    
+
     public Option? Choose(int number){
         // Remember to check in Game.cs if this returns null.
         // null = already answered question or invalid option.
@@ -64,7 +64,7 @@ class Decision{
         if(index < 0 || index >= options.Count){
             return null; // checks if the option chosen is actually an option.
         }
-        
+
         this.chosen = options[index];
         return chosen;
     }
@@ -72,7 +72,7 @@ class Decision{
     public bool IsMade(){
         return chosen != null;
     }
-    
+
     public Option? GetChosen(){
         return chosen;
     }
